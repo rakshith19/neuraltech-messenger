@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Stitch / Direct Link design tokens (from code.html) */
+:root {
+  --on-primary: #ffffff;
+  --on-surface: #191c1d;
+  --on-surface-variant: #3c4a3d;
+  --primary: #006d2f;
+  --primary-container: #25d366;
+  --secondary: #1c695f;
+  --secondary-container: #a5ede0;
+  --surface: #f8f9fa;
+  --surface-container-highest: #e7e8e9;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f3f4f5;
+  --outline-variant: #bbcbb9;
+  --outline: #6c7b6b;
+  --tertiary: #93492e;
+  --primary-fixed: #66ff8e;
+  --error: #ba1a1a;
+  --component-radius: 1rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: var(--surface);
+  color: var(--on-surface);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.auth-gradient {
+  background: linear-gradient(135deg, #006d2f 0%, #25d366 100%);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Keep component corner rounding consistent across the app. */
+:where(.rounded, [class^="rounded-"], [class*=" rounded-"]):not(
+    .rounded-full,
+    .rounded-none,
+    [class*="rounded-full"],
+    [class*="rounded-none"],
+    [class*="rounded-t-"],
+    [class*="rounded-r-"],
+    [class*="rounded-b-"],
+    [class*="rounded-l-"],
+    [class*="rounded-s-"],
+    [class*="rounded-e-"],
+    [class*="rounded-tl-"],
+    [class*="rounded-tr-"],
+    [class*="rounded-br-"],
+    [class*="rounded-bl-"],
+    [class*="rounded-ss-"],
+    [class*="rounded-se-"],
+    [class*="rounded-ee-"],
+    [class*="rounded-es-"]
+  ) {
+  border-radius: var(--component-radius) !important;
+}
